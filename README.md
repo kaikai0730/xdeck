@@ -5,21 +5,20 @@ Multi-column X & multimodal web viewer Chrome/Edge extension (No API key require
 ## Download
 Download the latest `OwlDeck-v*.zip` from [Releases](https://github.com/kaikai0730/xdeck/releases/latest).
 
+## v3.0.2 Highlights
+- **Video Grid (`動画グリッド`)**:
+  - Chronological 2/3-column grid for video & GIF posts (auto-applies `filter:videos` on Search, preserves RTs on Lists), with 4-stage thumbnail extraction + delayed hydration, play/duration/`GIF` badges, direct folder bookmark button (`📁`), and fullscreen video lightbox playback without autoplay overhead.
+- **Reliable Refresh Across Lists, Search & Grids**:
+  - Grid `↻ 更新`, Left-Rail "Refresh All", and timer auto-refresh now automatically fall back to a real frame reload whenever X has no in-place refresh control (Lists, Search, Profiles).
+- **Persistent `note` Login**:
+  - Dedicated OwlDeck-tab `declarativeNetRequest` session rule (`9002`) + `chrome.cookies` sync keeps `note.com` logged in cleanly across refreshes without third-party `SameSite=Lax` logout races.
+- **Auto-Hidden Header + Grid Bar Collision Fix**:
+  - Automatically docks the Image/Video Grid status bar at the bottom whenever per-column header auto-hide is enabled, and narrows the top hover trigger strip to `8px`.
+
 ## v3.0.1 Highlights
-- **Live Chronological Image Grid + Direct Folder Saving**:
-  - Incremental diff rendering (zero flicker), sticky status bar (`最新順 · 件数 · 最上段経過時間`), `2列 / 3列` toggle, `NEW` badge, and one-click **folder bookmark icon (`📁`)** directly on every tile.
-- **Flexible Layout & 3-Row Vertical Splits**:
-  - Stack up to **3 rows per lane** with independent 60fps vertical resize dividers.
-  - Intuitive drag & drop: top row drags the whole stack together, lower rows detach cleanly on horizontal drag, board edges auto-scroll during drag, floating drop-zone badges, plus one-click `⇤ 先頭` jump.
-  - Per-column header auto-hide toggle (always visible by default), scrollable `⋮` menus on compact rows.
-- **Engagement Filters & Live Auto-Intake**:
-  - Filter by minimum Likes / Retweets (`min_faves:` / `min_retweets:` in Search + client-side filtering on Lists, Home, Wall, and Grid).
-  - Automatic live intake of X's native "Show N new posts" banner across all X columns + faster refresh scheduler (down to 15s).
-- **Zero-Reload Preset Switching & Multimodal Polish**:
-  - DOM Keep-Alive preset cache for instant switching without reloading iframes.
-  - Quick-Add support for **note** (with automatic cross-site cookie sync for login), **OwlNight (`owlnight.jp`)**, **Gemini**, **Google Search**, **YouTube / Shorts**, and **YouTube Music**.
-  - Automatic Light Mode adaptation for dark-mode X columns, reload autoplay blocking (videos & music), URL link-card oscillation fix, and dedicated bottom scrollbar clearance.
+- Live chronological Image Grid with incremental diff rendering, `2列 / 3列` toggle, elapsed time, and direct tile `📁` folder saving.
+- Up to **3-row vertical splits** with 60fps resize dividers, intuitive drag & drop (top moves stack, lower rows detach individually, board edge auto-scroll, `⇤ 先頭` jump), per-column header auto-hide, and scrollable `⋮` menus.
+- Engagement filters (`minLikes` / `minRetweets`), live auto-intake of X's new-posts banner, zero-reload preset switching (DOM Keep-Alive cache), `note` & `owlnight.jp` quick-add, automatic Light Mode adaptation for dark X, reload autoplay blocking, and URL link-card oscillation fix.
 
 ## v3.0.0 Highlights
-- Rebranded from XDeck to **OwlDeck** with full `#xdeck` / auto-updater compatibility.
-- Lazy-loaded Notification & DM docks, offscreen/idle column sleep, host-separated YouTube Music dock, and background tab Shorts freeze fix.
+- Rebranded from XDeck to **OwlDeck** with full `#xdeck` / auto-updater compatibility, offscreen/idle column sleep, host-separated YouTube Music dock, and background tab Shorts freeze fix.
